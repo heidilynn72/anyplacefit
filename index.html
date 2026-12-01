@@ -913,7 +913,7 @@
         <div class="stars">★★★★★</div>
         <h1>Client reviews</h1>
         <p class="sub">Real stories from real people who moved better, felt stronger, and had fun doing it.</p>
-        <div id="overall-rating">No reviews yet</div>
+        <div id="overall-rating">5.0 out of 5 · 1 review</div>
       </div>
       <div class="reviews-sub-tabs">
         <button id="subtab-read" class="active" onclick="showSubPage('read')">Read reviews</button>
@@ -923,13 +923,25 @@
   </section>
 
   <div id="sub-read" class="sub-page active" style="max-width: 900px; margin: 0 auto;">
-    <div id="empty-state" class="empty-reviews">
+    <div id="empty-state" class="empty-reviews" style="display:none;">
       <div class="big-star">⭐</div>
       <h3>No reviews yet</h3>
       <p>Be the first to share your experience with Any Place Fit!</p>
       <button onclick="showSubPage('write')">Leave a review</button>
     </div>
-    <div id="reviews-grid" class="reviews-grid"></div>
+    <div id="reviews-grid" class="reviews-grid">
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <div class="text">"Heidi is amazing! She has helped me exceed my strength and mobility goals! Initially, Heidi and I worked out in person but now, since thousands of miles separate us, she trains me via Zoom. Even virtually, Heidi has the incredible ability to watch my movements and suggest slight alteration that changes the whole exercise for the better! Our sessions are varied and she tailors them to meet my goals and the equipment I have at home. She kindly holds me accountable and I look forward to our sessions. I am proud to recommend Heidi and Any Place Fit!"</div>
+        <div class="review-author">
+          <div class="review-avatar">KS</div>
+          <div class="review-meta">
+            <div class="name">Kelly Simon</div>
+            <div class="duration">Client for 6 years</div>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 
   <div id="sub-write" class="sub-page" style="max-width: 900px; margin: 0 auto;">
@@ -1193,8 +1205,6 @@
   }
 
   /* ===== REVIEWS STATE ===== */
-  let reviewCount = 0;
-  let totalStars = 0;
 
   function updateEmptyState() {
     const grid = document.getElementById('reviews-grid');
