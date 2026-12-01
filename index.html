@@ -475,12 +475,8 @@
   /* ===== ABOUT ===== */
   .about-hero {
     border-radius: 16px;
-    padding: 3rem;
+    padding: 3rem 2.5rem 3.5rem;
     padding-top: calc(3rem + 176px);
-    padding-bottom: 3.5rem;
-    display: flex;
-    gap: 2.5rem;
-    align-items: flex-start;
     max-width: calc(900px - 4rem);
     margin: -176px auto 0;
     background:
@@ -491,18 +487,19 @@
       radial-gradient(ellipse at 50% 50%, rgba(127,119,221,0.9) 0%, transparent 55%),
       #e8e0f0;
   }
-  .about-avatar {
-    width: 160px;
-    height: 160px;
-    flex-shrink: 0;
-    border-radius: 50%;
-    background: linear-gradient(135deg, #0F6E56, #37A0E8);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 56px;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
-    border: 4px solid rgba(255,255,255,0.4);
+  .about-text { display: flow-root; }
+  .about-photo {
+    float: right;
+    width: 38%;
+    margin: 0 -0.5rem 0.75rem 1.5rem;
+  }
+  .about-photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    /* soft fade so the bottom edge of the cut-out blends into the background */
+    -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 82%, transparent 100%);
   }
   .about-text h1 {
     font-size: 32px;
@@ -520,7 +517,6 @@
     font-size: 15px;
     color: #1a1a1a;
     line-height: 1.6;
-    max-width: 560px;
   }
 
   .about-grid {
@@ -763,13 +759,13 @@
     .why { padding: 2.5rem 1rem; }
     .why-inner { padding: 0 0.5rem; }
     .about-hero {
-      flex-direction: column;
       text-align: center;
       padding: 2rem 1.25rem;
       max-width: calc(100% - 2rem);
       margin: 0 1rem;
     }
     .about-text p { margin: 0 auto; }
+    .about-photo { float: none; width: 70%; max-width: 280px; margin: 0 auto 1rem; }
     .about-grid { grid-template-columns: 1fr; }
     .about-title { font-size: 14px; }
     .certs { padding: 1.5rem; }
@@ -964,8 +960,10 @@
 <div id="page-about" class="page">
   <section class="hero-section">
     <div class="about-hero">
-      <div class="about-avatar">👋</div>
       <div class="about-text">
+        <div class="about-photo">
+          <img src="images/heidi.png" alt="Heidi, founder of Any Place Fit, smiling with arms crossed" width="622" height="1100">
+        </div>
         <h1>Hi, I'm Heidi</h1>
         <div class="about-title">Certified Personal Trainer<span class="dot-sep">·</span>Senior Fitness Specialist<span class="dot-sep">·</span>Corrective Exercise Specialist</div>
         <p>My fitness journey started when I joined my mother for Jazzercise classes at 5:00 am, when I was 12 years old. I'm not sure if it was just because I felt special doing something alone with my mom (I was one of six kids), or if I just loved the feeling of "being alive". My very first job was working in the day care of a Jane Fonda style aerobics studio when I was 13. I was able to attend classes for free and wear fun outfits so I thought it was the best job in the world.</p>
