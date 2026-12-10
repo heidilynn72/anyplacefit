@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Client Health Questionnaire | Any Place Fit</title>
+<meta name="description" content="Any Place Fit client health questionnaire. Please complete before your first session.">
+<meta name="robots" content="noindex">
+<style>
+  :root{
+    --teal:#144F47;
+    --teal-dark:#0E3B35;
+    --gold:#E8A838;
+    --cream:#FDFAF1;
+    --ink:#22312E;
+    --muted:#5A6B67;
+    --line:#D9E2DE;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:18px;
+    line-height:1.6;
+  }
+  header{
+    background:var(--teal);
+    padding:28px 20px 22px;
+    text-align:center;
+  }
+  header img{
+    max-width:300px;
+    width:72%;
+    height:auto;
+    filter:invert(1);
+  }
+  header p{
+    color:var(--gold);
+    margin:10px 0 0;
+    font-weight:600;
+    letter-spacing:.02em;
+  }
+  main{
+    max-width:780px;
+    margin:0 auto;
+    padding:28px 20px 60px;
+  }
+  h1{
+    color:var(--teal);
+    font-size:1.7rem;
+    line-height:1.25;
+    margin:0 0 6px;
+  }
+  .intro{color:var(--muted);margin:0 0 10px}
+  .confidential{
+    display:inline-block;
+    background:var(--teal);
+    color:#fff;
+    font-size:.8rem;
+    font-weight:700;
+    letter-spacing:.12em;
+    padding:4px 12px;
+    border-radius:999px;
+    margin:0 0 22px;
+  }
+  .card{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:24px 22px;
+    margin-top:26px;
+  }
+  .card h2{
+    color:var(--teal);
+    font-size:1.25rem;
+    margin:0 0 6px;
+  }
+  .card .sub{color:var(--muted);margin:0 0 18px}
+  label.field{display:block;margin:0 0 18px;font-weight:600}
+  label.field span{display:block;margin-bottom:6px}
+  label.field .hint{font-weight:400;color:var(--muted);font-size:.92rem}
+  input[type="text"],input[type="email"],input[type="tel"],input[type="date"],textarea,select{
+    width:100%;
+    font-size:1rem;
+    padding:13px 14px;
+    border:1.5px solid var(--line);
+    border-radius:10px;
+    background:#fff;
+    color:var(--ink);
+    font-family:inherit;
+  }
+  input:focus,textarea:focus,select:focus{
+    outline:2px solid var(--gold);
+    border-color:var(--gold);
+  }
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media (max-width:560px){.row{grid-template-columns:1fr}}
+  fieldset{
+    border:1.5px solid var(--line);
+    border-radius:10px;
+    padding:16px 18px 8px;
+    margin:0 0 18px;
+  }
+  legend{font-weight:600;padding:0 6px}
+  label.check{
+    display:flex;
+    gap:12px;
+    align-items:flex-start;
+    padding:9px 0;
+    cursor:pointer;
+  }
+  label.check input{
+    width:24px;height:24px;
+    flex:0 0 auto;
+    margin-top:2px;
+    accent-color:var(--teal);
+  }
+  .agree{
+    background:var(--cream);
+    border:1.5px solid var(--gold);
+    border-radius:10px;
+    padding:16px 18px 8px;
+    margin:0 0 18px;
+  }
+  button{
+    width:100%;
+    background:var(--teal);
+    color:#fff;
+    font-size:1.1rem;
+    font-weight:700;
+    border:none;
+    border-radius:12px;
+    padding:17px;
+    cursor:pointer;
+  }
+  button:hover{background:var(--teal-dark)}
+  button:disabled{opacity:.6;cursor:wait}
+  .note{color:var(--muted);font-size:.92rem;margin-top:14px}
+  #success{
+    display:none;
+    background:#E7F3EE;
+    border:1.5px solid var(--teal);
+    border-radius:14px;
+    padding:28px 24px;
+    margin-top:34px;
+    text-align:center;
+  }
+  #success h2{color:var(--teal);margin-top:0}
+  #error{
+    display:none;
+    background:#FBEAEA;
+    border:1.5px solid #C0392B;
+    border-radius:10px;
+    padding:14px 18px;
+    margin:0 0 18px;
+  }
+  footer{
+    text-align:center;
+    color:var(--muted);
+    font-size:.95rem;
+    padding:0 20px 40px;
+  }
+  footer a{color:var(--teal)}
+  .hp{position:absolute;left:-9999px;top:-9999px}
+</style>
+</head>
+<body>
+
+<header>
+  <img src="logo/APF_Logo_Black.png" alt="Any Place Fit">
+  <p>Your fitness. Your pace. Your place.</p>
+</header>
+
+<main>
+  <h1>Client Health Questionnaire</h1>
+  <p class="intro">Heidi Lynn, ACE-Certified Personal Trainer &middot; NASM Senior Fitness &amp; Corrective Exercise Specialist</p>
+  <span class="confidential">CONFIDENTIAL</span>
+  <p>Thank you for taking the time to complete this form. Your answers help me design a program that is safe and right for your body, your history, and your goals. There are no right or wrong answers &mdash; please be as complete and honest as you can. If a question does not apply to you, leave it blank. This information is kept confidential and is used only to plan your training.</p>
+  <p>Please complete this before your first session. Questions? Call or text Heidi at <a href="tel:+19518167826">951.816.7826</a>.</p>
+
+  <form id="questionnaire-form" action="https://formspree.io/f/myejeyyq" method="POST">
+
+    <div class="card">
+      <h2>1. About You</h2>
+      <div class="row">
+        <label class="field"><span>Full name</span>
+          <input type="text" name="full_name" autocomplete="name" required>
+        </label>
+        <label class="field"><span>Date of birth</span>
+          <input type="date" name="date_of_birth" required>
+        </label>
+      </div>
+      <label class="field"><span>Address</span>
+        <input type="text" name="address" autocomplete="street-address">
+      </label>
+      <div class="row">
+        <label class="field"><span>Phone (best number)</span>
+          <input type="tel" name="phone" autocomplete="tel" required>
+        </label>
+        <label class="field"><span>Email</span>
+          <input type="email" name="email" autocomplete="email" required>
+        </label>
+      </div>
+      <fieldset>
+        <legend>Preferred way to contact you</legend>
+        <label class="check"><input type="radio" name="preferred_contact" value="Phone call"> Phone call</label>
+        <label class="check"><input type="radio" name="preferred_contact" value="Text"> Text</label>
+        <label class="check"><input type="radio" name="preferred_contact" value="Email"> Email</label>
+      </fieldset>
+      <label class="field"><span>Emergency contact &mdash; name, relationship, and phone</span>
+        <input type="text" name="emergency_contact" required>
+      </label>
+      <fieldset>
+        <legend>Where would you like to train?</legend>
+        <label class="check"><input type="radio" name="training_location" value="My home"> My home</label>
+        <label class="check"><input type="radio" name="training_location" value="Park / outdoors"> Park / outdoors</label>
+        <label class="check"><input type="radio" name="training_location" value="Zoom (video)"> Zoom (video)</label>
+        <label class="check"><input type="radio" name="training_location" value="Not sure yet"> Not sure yet</label>
+      </fieldset>
+      <label class="field"><span>How did you hear about Any Place Fit?</span>
+        <input type="text" name="how_heard">
+      </label>
+    </div>
+
+    <div class="card">
+      <h2>2. Medical Clearance</h2>
+      <fieldset>
+        <legend>Has a doctor ever told you that you should only exercise under medical supervision, or restricted your activity?</legend>
+        <label class="check"><input type="radio" name="doctor_restricted_activity" value="No" required> No</label>
+        <label class="check"><input type="radio" name="doctor_restricted_activity" value="Yes" required> Yes</label>
+      </fieldset>
+      <label class="field"><span>If yes, please explain</span>
+        <textarea name="doctor_restricted_explain" rows="2"></textarea>
+      </label>
+      <fieldset>
+        <legend>Are you currently under a doctor&rsquo;s, physical therapist&rsquo;s, or other provider&rsquo;s care for an injury or condition?</legend>
+        <label class="check"><input type="radio" name="under_provider_care" value="No" required> No</label>
+        <label class="check"><input type="radio" name="under_provider_care" value="Yes" required> Yes</label>
+      </fieldset>
+      <label class="field"><span>If yes, who / for what?</span>
+        <textarea name="under_provider_care_explain" rows="2"></textarea>
+      </label>
+      <p class="note">If you are recovering from surgery or injury, or have a heart condition, I may ask for a brief note from your doctor or physical therapist clearing you to exercise before we begin. This protects you and helps us start at the right level.</p>
+    </div>
+
+    <div class="card">
+      <h2>3. Health History</h2>
+      <p class="sub">Check anything you have now, or have had in the past.</p>
+      <fieldset>
+        <legend>Check all that apply</legend>
+        <label class="check"><input type="checkbox" name="health_history" value="Heart disease / heart attack"> Heart disease / heart attack</label>
+        <label class="check"><input type="checkbox" name="health_history" value="Chest pain with activity or at rest"> Chest pain with activity or at rest</label>
+        <label class="check"><input type="checkbox" name="health_history" value="High blood pressure"> High blood pressure</label>
+        <label class="check"><input type="checkbox" name="health_history" value="Low blood pressure / dizziness / fainting"> Low blood pressure / dizziness / fainting</label>
+        <label class="check"><input type="checkbox" name="health_history" value="Stroke or TIA (mini-stroke)"> Stroke or TIA (mini-stroke)</label>
+        <label class="check"><input type="checkbox" name="health_history" value="Pacemaker / defibrillator / stent"> Pacemaker / defibrillator / stent</label>
+        <label class="check"><input type="checkbox" name="health_history" value="Diabetes (Type 1 or Type 2)"> Diabetes (Type 1 or Type 2)</label>
+        <label class="check"><input type="checkbox" name="health_history" value="Pre-diabetes / blood sugar issues"> Pre-diabetes / blood sugar issues</label>
+        <label class="check"><input type="checkbox" name="health_history" value="Arthritis (osteoarthritis or rheumatoid)"> Arthritis (osteoarthritis or rheumatoid)</label>
+        <label class="check"><input type="checkbox" name="health_history" value="Osteoporosis / osteopenia"> Osteoporosis / osteopenia</label>
+        <label class="check"><input type="checkbox" name="health_history" value="Joint replacement"> Joint replacement</label>
+        <label class="check"><input type="checkbox" name="health_history" value="Back, neck, or spinal condition"> Back, neck, or spinal condition</label>
+        <label class="check"><input type="checkbox" name="health_history" value="Asthma, COPD, or breathing condition"> Asthma, COPD, or breathing condition</label>
+        <label class="check"><input type="checkbox" name="health_history" value="Parkinson's disease"> Parkinson&rsquo;s disease</label>
+        <label class="check"><input type="checkbox" name="health_history" value="Multiple sclerosis (MS)"> Multiple sclerosis (MS)</label>
+        <label class="check"><input type="checkbox" name="health_history" value="Balance problems or fear of falling"> Balance problems or fear of falling</label>
+        <label class="check"><input type="checkbox" name="health_history" value="Fall in the past 12 months"> Fall in the past 12 months</label>
+        <label class="check"><input type="checkbox" name="health_history" value="Neuropathy / numbness in feet or hands"> Neuropathy / numbness in feet or hands</label>
+        <label class="check"><input type="checkbox" name="health_history" value="Vision or hearing loss affecting activity"> Vision or hearing loss affecting activity</label>
+        <label class="check"><input type="checkbox" name="health_history" value="Cancer (current or past treatment)"> Cancer (current or past treatment)</label>
+        <label class="check"><input type="checkbox" name="health_history" value="Thyroid condition"> Thyroid condition</label>
+        <label class="check"><input type="checkbox" name="health_history" value="Kidney or liver disease"> Kidney or liver disease</label>
+        <label class="check"><input type="checkbox" name="health_history" value="Depression, anxiety, or memory concerns"> Depression, anxiety, or memory concerns</label>
+        <label class="check"><input type="checkbox" name="health_history" value="Other (described below)"> Other &mdash; describe below</label>
+      </fieldset>
+      <label class="field"><span>Other / details</span>
+        <textarea name="health_history_details" rows="3"></textarea>
+      </label>
+    </div>
+
+    <div class="card">
+      <h2>4. Surgeries &amp; Hospitalizations</h2>
+      <label class="field"><span>List any surgeries, procedures, or hospital stays <span class="hint">&mdash; including joint replacements, heart procedures, and back or neck surgery. Please include the date/year and any lasting limits.</span></span>
+        <textarea name="surgeries_hospitalizations" rows="4"></textarea>
+      </label>
+      <fieldset>
+        <legend>Any surgery planned in the next 6&ndash;12 months?</legend>
+        <label class="check"><input type="radio" name="surgery_planned" value="No"> No</label>
+        <label class="check"><input type="radio" name="surgery_planned" value="Yes"> Yes</label>
+      </fieldset>
+      <label class="field"><span>If yes, what and when?</span>
+        <input type="text" name="surgery_planned_details">
+      </label>
+    </div>
+
+    <div class="card">
+      <h2>5. Injuries, Pain &amp; Physical Limitations</h2>
+      <label class="field"><span>Current pain <span class="hint">&mdash; where? How often? Rate it 0 (none) to 10 (worst).</span></span>
+        <textarea name="current_pain" rows="3"></textarea>
+      </label>
+      <label class="field"><span>Past injuries <span class="hint">&mdash; sprains, fractures, falls. When? Fully healed?</span></span>
+        <textarea name="past_injuries" rows="3"></textarea>
+      </label>
+      <label class="field"><span>Movements or activities that cause pain, or you have been told to avoid</span>
+        <textarea name="movements_to_avoid" rows="3"></textarea>
+      </label>
+
+      <fieldset>
+        <legend>Daily life &amp; mobility &mdash; check any that apply today</legend>
+        <label class="check"><input type="checkbox" name="mobility" value="Difficulty getting up from a chair or floor"> Difficulty getting up from a chair or floor</label>
+        <label class="check"><input type="checkbox" name="mobility" value="Difficulty with stairs"> Difficulty with stairs</label>
+        <label class="check"><input type="checkbox" name="mobility" value="Difficulty walking longer distances"> Difficulty walking longer distances</label>
+        <label class="check"><input type="checkbox" name="mobility" value="Difficulty reaching overhead / behind back"> Difficulty reaching overhead / behind back</label>
+        <label class="check"><input type="checkbox" name="mobility" value="Difficulty bending, kneeling, or floor work"> Difficulty bending, kneeling, or floor work</label>
+        <label class="check"><input type="checkbox" name="mobility" value="Difficulty with grip or carrying objects"> Difficulty with grip or carrying objects</label>
+        <label class="check"><input type="checkbox" name="mobility" value="I use a cane, walker, wheelchair, or brace"> I use a cane, walker, wheelchair, or brace</label>
+        <label class="check"><input type="checkbox" name="mobility" value="I feel unsteady on my feet"> I feel unsteady on my feet</label>
+      </fieldset>
+      <div class="row">
+        <label class="field"><span>If you use a mobility aid, which one(s)?</span>
+          <input type="text" name="mobility_aid">
+        </label>
+        <label class="field"><span>Falls in the past year? How many?</span>
+          <input type="text" name="falls_past_year">
+        </label>
+      </div>
+      <label class="field"><span>Daily activities that are hard right now <span class="hint">&mdash; gardening, housework, shopping, grandchildren, etc.</span></span>
+        <textarea name="hard_daily_activities" rows="3"></textarea>
+      </label>
+    </div>
+
+    <div class="card">
+      <h2>6. Medications &amp; Supplements</h2>
+      <label class="field"><span>Are there any medications or supplements you take that you think I should know about?</span>
+        <textarea name="medications_supplements" rows="4"></textarea>
+      </label>
+      <label class="field"><span>Allergies <span class="hint">&mdash; medications, latex, foods, other</span></span>
+        <input type="text" name="allergies">
+      </label>
+    </div>
+
+    <div class="card">
+      <h2>7. Lifestyle &amp; Current Activity</h2>
+      <fieldset>
+        <legend>How active are you right now?</legend>
+        <label class="check"><input type="radio" name="activity_level" value="Mostly seated"> Mostly seated</label>
+        <label class="check"><input type="radio" name="activity_level" value="Light activity / short walks"> Light activity / short walks</label>
+        <label class="check"><input type="radio" name="activity_level" value="Active 2-3 days a week"> Active 2&ndash;3 days a week</label>
+        <label class="check"><input type="radio" name="activity_level" value="Active most days"> Active most days</label>
+      </fieldset>
+      <label class="field"><span>Exercise you do now, or have done before</span>
+        <textarea name="exercise_history" rows="3"></textarea>
+      </label>
+      <label class="field"><span>Exercise you enjoy / do not enjoy</span>
+        <textarea name="exercise_likes_dislikes" rows="3"></textarea>
+      </label>
+      <label class="field"><span>Equipment at home <span class="hint">&mdash; weights, bands, chair, etc.</span></span>
+        <input type="text" name="equipment_at_home">
+      </label>
+      <label class="field"><span>Sleep, energy, and appetite in general</span>
+        <textarea name="sleep_energy_appetite" rows="2"></textarea>
+      </label>
+    </div>
+
+    <div class="card">
+      <h2>8. Why You Want a Trainer &mdash; Your Reasons &amp; Goals</h2>
+      <p class="sub">This is the most important part of the form. Knowing <em>why</em> you are here helps me build a program you will enjoy and stick with &mdash; at your place, and at your pace.</p>
+      <label class="field"><span>In your own words &mdash; what is the main reason you want to work with a personal trainer?</span>
+        <textarea name="main_reason" rows="4"></textarea>
+      </label>
+      <fieldset>
+        <legend>Check all of the goals that matter to you</legend>
+        <label class="check"><input type="checkbox" name="goals" value="Get stronger"> Get stronger</label>
+        <label class="check"><input type="checkbox" name="goals" value="Improve mobility and flexibility"> Improve mobility and flexibility</label>
+        <label class="check"><input type="checkbox" name="goals" value="Improve balance and prevent falls"> Improve balance and prevent falls</label>
+        <label class="check"><input type="checkbox" name="goals" value="Stay independent and active at home"> Stay independent and active at home</label>
+        <label class="check"><input type="checkbox" name="goals" value="Recover after surgery, injury, or PT"> Recover after surgery, injury, or PT</label>
+        <label class="check"><input type="checkbox" name="goals" value="Reduce joint pain or stiffness"> Reduce joint pain or stiffness</label>
+        <label class="check"><input type="checkbox" name="goals" value="Walk farther / improve endurance"> Walk farther / improve endurance</label>
+        <label class="check"><input type="checkbox" name="goals" value="Support bone health"> Support bone health</label>
+        <label class="check"><input type="checkbox" name="goals" value="Lose weight / manage weight"> Lose weight / manage weight</label>
+        <label class="check"><input type="checkbox" name="goals" value="Improve energy, mood, or sleep"> Improve energy, mood, or sleep</label>
+        <label class="check"><input type="checkbox" name="goals" value="Keep up with family / grandchildren"> Keep up with family / grandchildren</label>
+        <label class="check"><input type="checkbox" name="goals" value="Get back to a sport, hobby, or travel"> Get back to a sport, hobby, or travel</label>
+        <label class="check"><input type="checkbox" name="goals" value="Feel more confident in my body"> Feel more confident in my body</label>
+        <label class="check"><input type="checkbox" name="goals" value="Build a regular exercise habit"> Build a regular exercise habit</label>
+        <label class="check"><input type="checkbox" name="goals" value="Manage a health condition"> Manage a health condition</label>
+        <label class="check"><input type="checkbox" name="goals" value="Other (described below)"> Other &mdash; describe below</label>
+      </fieldset>
+      <label class="field"><span>Other goals</span>
+        <input type="text" name="other_goals">
+      </label>
+      <label class="field"><span>What has gotten in the way before?</span>
+        <textarea name="obstacles_before" rows="3"></textarea>
+      </label>
+      <label class="field"><span>Anything that worries you about starting exercise?</span>
+        <textarea name="exercise_worries" rows="3"></textarea>
+      </label>
+      <div class="row">
+        <label class="field"><span>Days / times that work best</span>
+          <input type="text" name="best_days_times">
+        </label>
+        <label class="field"><span>Sessions per week you are hoping for</span>
+          <input type="text" name="sessions_per_week">
+        </label>
+      </div>
+      <label class="field"><span>What motivates you most?</span>
+        <textarea name="motivation" rows="2"></textarea>
+      </label>
+      <label class="field"><span>Anything else I should know to coach you well?</span>
+        <textarea name="coaching_notes" rows="2"></textarea>
+      </label>
+    </div>
+
+    <div class="card">
+      <h2>9. Anything Else You Would Like Me to Know?</h2>
+      <label class="field"><span>Anything else</span>
+        <textarea name="anything_else" rows="4"></textarea>
+      </label>
+    </div>
+
+    <div class="card">
+      <h2>Acknowledgment &amp; Signature</h2>
+      <p>By signing below, I confirm the information on this form is complete and accurate to the best of my knowledge. I understand this questionnaire helps my trainer design an appropriate program, does not replace medical advice, and that I should check with my doctor before beginning a new exercise program if I have a medical condition, recent surgery, or injury. I will tell my trainer promptly if my health, medications, pain, or condition changes.</p>
+      <div class="agree">
+        <label class="check"><input type="checkbox" name="acknowledgment" value="Agreed" required> I confirm the information above is complete and accurate, and I understand that typing my name below is my electronic signature.</label>
+      </div>
+      <div class="row">
+        <label class="field"><span>Type your full name to sign</span>
+          <input type="text" name="electronic_signature" autocomplete="name" required>
+        </label>
+        <label class="field"><span>Date</span>
+          <input type="date" name="signature_date" id="signature-date" required>
+        </label>
+      </div>
+      <label class="field"><span>If completed by someone else, your name and relationship <span class="hint">(optional)</span></span>
+        <input type="text" name="completed_by">
+      </label>
+
+      <input type="hidden" name="_subject" value="New client health questionnaire">
+      <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off">
+
+      <div id="error" role="alert">Something went wrong and your questionnaire was not sent. Please check your connection and try again, or call Heidi at 951.816.7826.</div>
+
+      <button type="submit" id="submit-btn">Submit Questionnaire</button>
+      <p class="note">Your information goes directly to Heidi at Any Place Fit and is kept confidential. Thank you for completing this questionnaire &mdash; I look forward to working with you.</p>
+    </div>
+  </form>
+
+  <div id="success">
+    <h2>Thank you!</h2>
+    <p>Your questionnaire has been received. Heidi will review it before your first session.</p>
+    <p><a href="/">Return to anyplacefit.com</a></p>
+  </div>
+</main>
+
+<footer>
+  Any Place Fit &middot; San Diego, CA &middot; <a href="tel:+19518167826">951.816.7826</a> &middot; <a href="mailto:heidi@anyplacefit.com">heidi@anyplacefit.com</a>
+</footer>
+
+<script>
+  var d = new Date();
+  var iso = d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+  document.getElementById('signature-date').value = iso;
+
+  var form = document.getElementById('questionnaire-form');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var btn = document.getElementById('submit-btn');
+    var err = document.getElementById('error');
+    err.style.display = 'none';
+    btn.disabled = true;
+    btn.textContent = 'Sending...';
+    fetch(form.action, {
+      method: 'POST',
+      body: new FormData(form),
+      headers: { 'Accept': 'application/json' }
+    }).then(function(res){
+      if (res.ok) {
+        form.style.display = 'none';
+        var s = document.getElementById('success');
+        s.style.display = 'block';
+        s.scrollIntoView({behavior:'smooth'});
+      } else {
+        throw new Error('submit failed');
+      }
+    }).catch(function(){
+      err.style.display = 'block';
+      btn.disabled = false;
+      btn.textContent = 'Submit Questionnaire';
+      err.scrollIntoView({behavior:'smooth'});
+    });
+  });
+</script>
+
+</body>
+</html>
